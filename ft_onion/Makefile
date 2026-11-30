@@ -1,24 +1,27 @@
 NAME = "ft_onion"
-IMAGE_NAME = "onion_image"
-SERVER_DIR = server/
-HTML_DIR = html/
+COMPOSE = "./docker-compose.yml"
 
-all: build run
+all: build run show-address
 
 build:
-	docker build $(SERVER_DIR) --no-cache -t $(IMAGE_NAME)
+	docker compose -f $(COMPOSE) build --no-cache
 
 run:
-	docker run -p 8080:80 -d --name $(NAME) $(IMAGE_NAME) 
-	
+	docker compose -f ${COMPOSE} up -d
+
+show-address:
+	docker exec -it tor_onion cat /var/lib/tor/overcompensating/hostname
+
 log:
-	docker logs -f $(NAME)
+	docker compose logs
+
+ps:
+	docker compose ps
 
 down:
-	docker stop $(NAME)
+	docker compose -f $(COMPOSE) down
 
-clean: down
-	docker rm $(NAME)
-	docker rmi $(IMAGE_NAME)
+clean:
+	-docker compose -f $(COMPOSE) down --rmi all --remove-orphans
 
 re: clean all

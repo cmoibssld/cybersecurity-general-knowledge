@@ -1,0 +1,6 @@
+HiddenServiceDir /var/lib/tor/overcompensating/
+HiddenServicePort 80 nginx_onion:80
+## First port is the one used by Tor (the web port)
+## The second is the local one, NGINX port to query 
+## Public and secret key will generated inside ServiceDir
+## Here, the address of the website is randomly generated!

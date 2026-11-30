@@ -1,0 +1,19 @@
+services:
+  nginx:
+    container_name: nginx_onion
+    restart: always
+    build:
+      context: ./server/nginx/
+    networks:
+      - ft_onion
+
+  tor:
+    container_name: tor_onion
+    restart: always
+    build:
+      context: ./server/tor/
+    networks:
+      - ft_onion
+
+networks:
+  ft_onion:

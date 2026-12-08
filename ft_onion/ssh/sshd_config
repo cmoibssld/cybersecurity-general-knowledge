@@ -1,2 +1,7 @@
 Port 4242
-AuthorizedKeyFile /etc/ssh/public_key
+PermitRootLogin no
+PubkeyAuthentication yes
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+AuthorizedKeysFile .ssh/authorized_keys
+AllowUsers appuser

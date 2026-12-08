@@ -14,8 +14,6 @@ services:
       context: ./ssh
     ports:
       - "4242:4242"
-    volumes:
-      - ssh_public_key:/etc/ssh/public_key
     networks:
       - ft_onion
 
@@ -29,11 +27,3 @@ services:
 
 networks:
   ft_onion:
-
-volumes:
-  ssh_public_key:
-    driver: local
-    driver_opts:
-      device: ./ssh/public_key
-      o: bind
-      type: none

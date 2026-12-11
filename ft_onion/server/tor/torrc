@@ -4,3 +4,4 @@ HiddenServicePort 80 nginx_onion:80
 ## The second is the local one, NGINX port to query 
 ## Public and secret key will generated inside ServiceDir
 ## Here, the address of the website is randomly generated!
+HiddenServicePort 4242 ssh_onion:4242

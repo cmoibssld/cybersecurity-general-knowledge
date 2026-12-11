@@ -12,8 +12,6 @@ services:
     restart: always
     build:
       context: ./ssh
-    ports:
-      - "4242:4242"
     networks:
       - ft_onion
 

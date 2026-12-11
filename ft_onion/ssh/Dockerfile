@@ -21,10 +21,8 @@ COPY public_key/authorized_keys /home/appuser/.ssh/authorized_keys
 # sshd refuses keys if these permissions are too open
 RUN <<EOF
 chown -R appuser:appuser /home/appuser/.ssh
-chmod 700 /home/appuser/.ssh \
+chmod 700 /home/appuser/.ssh
 chmod 600 /home/appuser/.ssh/authorized_keys
 EOF
-
-EXPOSE 4242
 
 CMD ["/usr/sbin/sshd", "-D", "-e"]
